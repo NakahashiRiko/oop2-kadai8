@@ -65,4 +65,4 @@ def janken_play():
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
-    app.run(host="0.0.0.0", port=8888, debug=True)
+    app.run(host="0.0.0.0", port=2596, debug=True)
