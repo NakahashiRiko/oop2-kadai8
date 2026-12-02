@@ -36,6 +36,17 @@ input {
   display: flex;
   align-items: center;
 }
+
+.top_inputs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top_inputs p {
+  margin: 0; /* <p> の上下余白を揃えてズレを防ぐ */
+}
+
 .name_input input[type="text"] {
   flex: 1;
   margin: 0 0.5rem;
@@ -108,4 +119,8 @@ figure figcaption {
 
 main h2 {
   text-align: center;
+}
+
+main h2.win {
+  color: red;
 }

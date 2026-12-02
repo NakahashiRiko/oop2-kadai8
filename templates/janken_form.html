@@ -10,10 +10,16 @@
   <main>
     <h1>じゃんけんゲーム</h1>
     <form action="/janken/play" method="POST">
-      <p class="name_input">
-        <label for="your_name">名前: </label>
-        <input type="text" id="your_name" name="name">
-      </p>
+      <div class="top_inputs">
+        <p class="name_input">
+          <label for="your_name">名前: </label>
+          <input type="text" id="your_name" name="name">
+        </p>
+        <p class="settai_mode">
+          <input type="checkbox" id="settai" value="settai" name="mode">
+          <label for="settai">接待モード</label>
+        </p>
+      </div>
       <fieldset id="janken_hand">
         <input type="radio" id="hand_rock" value="rock" name="hand">
         <label for="hand_rock"><img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150"></label>
