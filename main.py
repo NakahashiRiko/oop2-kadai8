@@ -81,6 +81,15 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    birthday = request.form.get("birthday", "")
+    name = request.form.get("name", "").strip()
+    return f"受信確認: 生年月日={birthday}, 名前={name}"
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
