@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from datetime import datetime
 import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
@@ -81,6 +82,49 @@ def janken_play():
                            cpu=cpu,
                            is_win=is_win)
 
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    birthday = request.form.get("birthday", "")
+    name = request.form.get("name", "").strip()
+
+    results_table = [5, 1, 3, 2, 4]
+    messages = {
+        1: "今日は慎重に行動すると吉",
+        2: "焦らないことが大切",
+        3: "まあいい日かも、笑顔で行こう",
+        4: "いい日になるよ",
+        5: "最高の一日に！自信を持って行動しよう",
+    }
+
+    # 入力不備チェック（生年月日未入力・日付変換不可・名前未入力）
+    if not birthday or not name:
+        rank = 1
+        message = "入力不備で占えませんでした"
+    else:
+        try:
+            birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+            birth_int = int(birth_date.strftime("%Y%m%d"))
+
+            diff = abs(today_int - birth_int)
+            index = (diff * len(name)) % 5
+            rank = results_table[index]
+            message = messages[rank]
+        except ValueError:
+            rank = 1
+            message = "入力不備で占えませんでした"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday,
+        rank=rank,
+        message=message,
+    )
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
