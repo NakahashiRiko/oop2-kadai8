@@ -30,37 +30,56 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードのチェック状態を取得（チェックされていれば "settai"、されていなければ None）
+    mode = request.form.get("mode")
 
-    # じゃんけん処理
+    # 接待モードの場合は、自分が必ず勝つ手をCPUに出させる
+    if mode == "settai":
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+        else:
+            # 手を選ばなかった（後出し）場合は通常通りランダム
+            cpu = random.choice(["rock", "scissor", "paper"])
+    else:
+        # 通常モードはリストの中からランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
+
+    is_win = False
+
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
             result_message = "後出しはダメです。"
 
-    # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 
 if __name__ == '__main__':
